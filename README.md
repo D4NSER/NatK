@@ -3,7 +3,7 @@
 Python pipeline duomenų paruošimui, valymui ir left/right kandidatinių frazių įvertinimui. Naudojamas `ramybaly/Article-Bias-Prediction` rinkinys. Šiame etape ML klasifikatoriai ir vektorinė politinė ašis neįgyvendinami.
 
 - [Atliktų darbų rezultatų paaiškinimas](./RESULTS_LT.md)
-- [Privati GitHub saugykla ir perdavimas komandai](./GITHUB_HANDOFF.md)
+- [Perdavimas komandai](./GITHUB_HANDOFF.md)
 
 ## Paleidimas
 
