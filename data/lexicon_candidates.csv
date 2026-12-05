@@ -1,0 +1,360 @@
+phrase,side,topic
+universal health care,left,healthcare
+Medicare for All,left,healthcare
+public health insurance,left,healthcare
+Medicaid expansion,left,healthcare
+preexisting condition protections,left,healthcare
+lower prescription drug prices,left,healthcare
+health care affordability,left,healthcare
+Affordable Care Act subsidies,left,healthcare
+reproductive health care,left,healthcare
+mental health services,left,healthcare
+living wage,left,economy_and_jobs
+higher minimum wage,left,economy_and_jobs
+progressive taxation,left,economy_and_jobs
+tax increases on wealthy,left,economy_and_jobs
+closing tax loopholes,left,economy_and_jobs
+wealth inequality,left,economy_and_jobs
+income inequality,left,economy_and_jobs
+corporate tax avoidance,left,economy_and_jobs
+student loan forgiveness,left,economy_and_jobs
+public investment in jobs,left,economy_and_jobs
+labor union protections,left,labor
+collective bargaining rights,left,labor
+workers rights,left,labor
+paid family leave,left,labor
+paid sick leave,left,labor
+workplace safety standards,left,labor
+union organizing protections,left,labor
+wage theft protections,left,labor
+gig worker protections,left,labor
+overtime pay protections,left,labor
+climate crisis,left,environment
+climate change mitigation,left,environment
+carbon emissions reductions,left,environment
+renewable energy,left,environment
+clean energy investment,left,environment
+Green New Deal,left,environment
+environmental justice,left,environment
+climate resilience,left,environment
+clean air protections,left,environment
+fossil fuel pollution limits,left,environment
+pathway to citizenship,left,immigration
+undocumented immigrant rights,left,immigration
+immigrant rights protections,left,immigration
+DACA protections,left,immigration
+family reunification policies,left,immigration
+asylum seeker protections,left,immigration
+refugee resettlement programs,left,immigration
+humane immigration policy,left,immigration
+sanctuary city policies,left,immigration
+comprehensive immigration reform,left,immigration
+universal background checks,left,gun_control_and_gun_rights
+assault weapons ban,left,gun_control_and_gun_rights
+red flag laws,left,gun_control_and_gun_rights
+gun safety laws,left,gun_control_and_gun_rights
+firearm licensing requirements,left,gun_control_and_gun_rights
+gun trafficking prevention,left,gun_control_and_gun_rights
+gun violence research,left,gun_control_and_gun_rights
+safe storage requirements,left,gun_control_and_gun_rights
+gun violence prevention,left,gun_control_and_gun_rights
+firearm purchase waiting periods,left,gun_control_and_gun_rights
+systemic racism,left,race_and_racism
+racial justice,left,race_and_racism
+police accountability,left,race_and_racism
+racial equity,left,race_and_racism
+racial profiling,left,race_and_racism
+criminal justice reform,left,race_and_racism
+sentencing reform,left,race_and_racism
+ending mass incarceration,left,race_and_racism
+police reform,left,race_and_racism
+racial discrimination protections,left,race_and_racism
+abortion rights,left,abortion
+reproductive rights,left,abortion
+abortion access,left,abortion
+Roe v Wade protections,left,abortion
+reproductive freedom,left,abortion
+maternal health care,left,abortion
+contraception access,left,abortion
+abortion care,left,abortion
+bodily autonomy,left,abortion
+family planning services,left,abortion
+voting rights act,left,voting_rights_and_voter_fraud
+voter access,left,voting_rights_and_voter_fraud
+automatic voter registration,left,voting_rights_and_voter_fraud
+early voting access,left,voting_rights_and_voter_fraud
+mail in voting,left,voting_rights_and_voter_fraud
+campaign finance reform,left,voting_rights_and_voter_fraud
+ending voter suppression,left,voting_rights_and_voter_fraud
+fair elections,left,voting_rights_and_voter_fraud
+independent redistricting,left,voting_rights_and_voter_fraud
+expanded ballot access,left,voting_rights_and_voter_fraud
+public school funding,left,education
+universal prekindergarten,left,education
+affordable college tuition,left,education
+student debt relief,left,education
+free community college,left,education
+school meal programs,left,education
+public education investment,left,education
+teacher pay increases,left,education
+inclusive curriculum,left,education
+special education funding,left,education
+social safety net,left,role_of_government
+food assistance programs,left,role_of_government
+rental assistance,left,role_of_government
+public housing investment,left,role_of_government
+expanded social security,left,role_of_government
+child tax credit,left,role_of_government
+anti poverty programs,left,role_of_government
+government social programs,left,role_of_government
+earned income tax credit,left,role_of_government
+unemployment insurance benefits,left,role_of_government
+LGBTQ rights,left,lgbt_rights
+transgender rights,left,lgbt_rights
+gender affirming care,left,lgbt_rights
+same sex marriage,left,lgbt_rights
+nondiscrimination protections,left,lgbt_rights
+inclusive workplace policies,left,lgbt_rights
+LGBTQ equality,left,lgbt_rights
+transgender student protections,left,lgbt_rights
+civil rights protections,left,lgbt_rights
+equal protection laws,left,lgbt_rights
+diplomacy and engagement,left,foreign_policy
+international cooperation,left,foreign_policy
+humanitarian aid,left,foreign_policy
+climate diplomacy,left,foreign_policy
+nuclear arms reduction,left,foreign_policy
+refugee protections,left,foreign_policy
+multilateral agreements,left,foreign_policy
+foreign aid programs,left,foreign_policy
+international human rights,left,foreign_policy
+peace negotiations,left,foreign_policy
+media accountability,left,media_bias
+press freedom,left,media_bias
+independent journalism,left,media_bias
+fact based reporting,left,media_bias
+misinformation accountability,left,media_bias
+net neutrality,left,media_bias
+public broadcasting,left,media_bias
+local journalism funding,left,media_bias
+corporate media concentration,left,media_bias
+journalist source protections,left,media_bias
+affordable housing,left,housing_and_homelessness
+public transit funding,left,housing_and_homelessness
+infrastructure investment,left,housing_and_homelessness
+clean water protections,left,housing_and_homelessness
+broadband access,left,housing_and_homelessness
+community development grants,left,housing_and_homelessness
+tenant protections,left,housing_and_homelessness
+housing affordability,left,housing_and_homelessness
+public works projects,left,housing_and_homelessness
+homelessness services,left,housing_and_homelessness
+market based health care,right,healthcare
+private health insurance,right,healthcare
+health savings accounts,right,healthcare
+patient choice in medicine,right,healthcare
+health care competition,right,healthcare
+Medicaid work requirements,right,healthcare
+repeal Obamacare,right,healthcare
+replace Obamacare,right,healthcare
+health care price transparency,right,healthcare
+medical liability reform,right,healthcare
+lower taxes,right,economy_and_jobs
+tax relief,right,economy_and_jobs
+small business tax cuts,right,economy_and_jobs
+corporate tax cuts,right,economy_and_jobs
+capital gains tax cuts,right,economy_and_jobs
+balanced budget,right,economy_and_jobs
+fiscal responsibility,right,economy_and_jobs
+reduce federal spending,right,economy_and_jobs
+free market economy,right,economy_and_jobs
+economic deregulation,right,economy_and_jobs
+right to work laws,right,labor
+right to work legislation,right,labor
+employer flexibility,right,labor
+reduce labor regulations,right,labor
+workforce participation,right,labor
+union dues protections,right,labor
+apprenticeship programs,right,labor
+private sector jobs,right,labor
+small business growth,right,labor
+merit based pay,right,labor
+energy independence,right,environment
+domestic oil production,right,environment
+natural gas development,right,environment
+coal industry jobs,right,environment
+energy affordability,right,environment
+oppose Green New Deal,right,environment
+climate regulation costs,right,environment
+fossil fuel production,right,environment
+pipeline construction,right,environment
+energy deregulation,right,environment
+border security,right,immigration
+illegal immigration enforcement,right,immigration
+border wall construction,right,immigration
+immigration enforcement,right,immigration
+secure the border,right,immigration
+deportation of criminals,right,immigration
+merit based immigration,right,immigration
+immigration law enforcement,right,immigration
+end sanctuary cities,right,immigration
+visa overstays,right,immigration
+Second Amendment rights,right,gun_control_and_gun_rights
+gun ownership rights,right,gun_control_and_gun_rights
+constitutional carry,right,gun_control_and_gun_rights
+concealed carry rights,right,gun_control_and_gun_rights
+oppose assault weapons ban,right,gun_control_and_gun_rights
+armed self defense,right,gun_control_and_gun_rights
+gun rights protections,right,gun_control_and_gun_rights
+firearm freedoms,right,gun_control_and_gun_rights
+gun free zone policies,right,gun_control_and_gun_rights
+gun control opposition,right,gun_control_and_gun_rights
+law and order,right,race_and_racism
+support law enforcement,right,race_and_racism
+police funding,right,race_and_racism
+tough on crime policies,right,race_and_racism
+crime victims rights,right,race_and_racism
+mandatory minimum sentences,right,race_and_racism
+oppose defunding police,right,race_and_racism
+community policing,right,race_and_racism
+criminal justice enforcement,right,race_and_racism
+prosecutor discretion,right,race_and_racism
+pro life policies,right,abortion
+unborn child protections,right,abortion
+fetal heartbeat law,right,abortion
+parental consent laws,right,abortion
+religious liberty protections,right,abortion
+freedom of religion,right,abortion
+traditional marriage,right,abortion
+family values,right,abortion
+faith based services,right,abortion
+conscience protections,right,abortion
+election integrity,right,voting_rights_and_voter_fraud
+voter fraud prevention,right,voting_rights_and_voter_fraud
+voter ID laws,right,voting_rights_and_voter_fraud
+secure elections,right,voting_rights_and_voter_fraud
+paper ballot audits,right,voting_rights_and_voter_fraud
+voter registration verification,right,voting_rights_and_voter_fraud
+voter rolls cleanup,right,voting_rights_and_voter_fraud
+oppose ballot harvesting,right,voting_rights_and_voter_fraud
+election security measures,right,voting_rights_and_voter_fraud
+voter identification requirements,right,voting_rights_and_voter_fraud
+school choice,right,education
+charter school expansion,right,education
+school vouchers,right,education
+parental rights in education,right,education
+education freedom,right,education
+curriculum transparency,right,education
+oppose critical race theory,right,education
+classroom prayer,right,education
+merit based education,right,education
+private school choice,right,education
+limited government,right,role_of_government
+smaller federal government,right,role_of_government
+government overreach,right,role_of_government
+reduce federal bureaucracy,right,role_of_government
+welfare reform,right,role_of_government
+work requirements for benefits,right,role_of_government
+block grant funding,right,role_of_government
+privatize social security,right,role_of_government
+entitlement reform,right,role_of_government
+individual responsibility,right,role_of_government
+religious exemptions,right,lgbt_rights
+parental notification policies,right,lgbt_rights
+protect womens sports,right,lgbt_rights
+biological sex policies,right,lgbt_rights
+gender ideology,right,lgbt_rights
+parental rights policies,right,lgbt_rights
+freedom of association,right,lgbt_rights
+faith based adoption services,right,lgbt_rights
+traditional values,right,lgbt_rights
+conscience rights,right,lgbt_rights
+America First policy,right,foreign_policy
+national sovereignty,right,foreign_policy
+strong national defense,right,foreign_policy
+military readiness,right,foreign_policy
+peace through strength,right,foreign_policy
+counterterrorism strategy,right,foreign_policy
+defense spending,right,foreign_policy
+strategic deterrence,right,foreign_policy
+border security strategy,right,foreign_policy
+military modernization,right,foreign_policy
+media bias,right,media_bias
+fake news media,right,media_bias
+freedom of speech,right,media_bias
+cancel culture,right,media_bias
+big tech censorship,right,media_bias
+protect online speech,right,media_bias
+social media moderation,right,media_bias
+viewpoint diversity,right,media_bias
+government censorship,right,media_bias
+news media credibility,right,media_bias
+private property rights,right,housing_and_homelessness
+lower housing costs,right,housing_and_homelessness
+zoning reform,right,housing_and_homelessness
+homeownership incentives,right,housing_and_homelessness
+property tax relief,right,housing_and_homelessness
+local control,right,housing_and_homelessness
+reduce housing regulations,right,housing_and_homelessness
+housing market competition,right,housing_and_homelessness
+private development,right,housing_and_homelessness
+infrastructure modernization,right,housing_and_homelessness
+housing assistance,left,role_of_government
+preexisting conditions,left,healthcare
+racial inequality,left,race_and_racism
+economic inequality,left,economy_and_jobs
+police brutality,left,race_and_racism
+voting rights,left,voting_rights_and_voter_fraud
+climate action,left,environment
+universal coverage,left,healthcare
+prescription drug prices,left,healthcare
+student debt,left,economy_and_jobs
+family leave,left,economy_and_jobs
+ballot access,left,voting_rights_and_voter_fraud
+fossil fuel industry,left,environment
+health care reform,left,healthcare
+public option,left,healthcare
+asylum seekers,left,immigration
+voter suppression,left,voting_rights_and_voter_fraud
+clean energy,left,environment
+campaign finance,left,voting_rights_and_voter_fraud
+student loan debt,left,economy_and_jobs
+immigration reform,left,immigration
+minimum wage,left,economy_and_jobs
+gun free zone,right,gun_control_and_gun_rights
+union dues,right,labor
+illegal immigration,right,immigration
+anti gun,right,gun_control_and_gun_rights
+pro life,right,abortion
+second amendment,right,gun_control_and_gun_rights
+right to bear arms,right,gun_control_and_gun_rights
+free market,right,economy_and_jobs
+gun rights,right,gun_control_and_gun_rights
+budget deficit,right,economy_and_jobs
+illegal immigrant children,right,immigration
+illegal immigrant families,right,immigration
+health insurance entitlements,right,healthcare
+gun purchase background checks,right,gun_control_and_gun_rights
+real spending cuts,right,economy_and_jobs
+deport illegal immigrants,right,immigration
+citizenship rights,right,immigration
+immigrant dreamers,right,immigration
+illegal alien,right,immigration
+illegal border crossings,right,immigration
+concealed carry,right,gun_control_and_gun_rights
+health care overhaul,right,healthcare
+taxpayer funded abortion,right,abortion
+federal health care,right,healthcare
+secure borders,right,immigration
+welfare benefits,right,role_of_government
+border fence,right,immigration
+pro life movement,right,abortion
+law abiding gun owners,right,gun_control_and_gun_rights
+insurance mandate,right,healthcare
+sanctuary cities,right,immigration
+border patrol,right,immigration
+constitutional protections,right,role_of_government
+entitlement spending,right,role_of_government
+free enterprise,right,economy_and_jobs
+right to life,right,abortion
+welfare state,right,role_of_government
