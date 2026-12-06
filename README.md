@@ -1,6 +1,6 @@
 # JAV politinių straipsnių krypties žodynas
 
-Python pipeline duomenų paruošimui, valymui ir left/right kandidatinių frazių įvertinimui. Naudojamas `ramybaly/Article-Bias-Prediction` rinkinys. 
+JAV politinių straipsnių klasifikavimas pagal žodyną ir mašininio mokymosi modelius. Naudojamas `ramybaly/Article-Bias-Prediction` rinkinys.
 
 - [Atliktų darbų rezultatų paaiškinimas](./RESULTS_LT.md)
 - [Perdavimas komandai](./GITHUB_HANDOFF.md)
@@ -47,7 +47,7 @@ Frazė turi pasitaikyti bent 10 mokymo straipsnių, jos santykis tarp normalizuo
 
 ## Tolimesnės užduotys: klasifikavimas ir politinė ašis (4–7)
 
-Šiame skyriuje aprašytos kitos komandos užduotys; jų klasifikavimo skriptai, modeliai ir ataskaitos dar turi būti paruošti. `data/raw/` šioms užduotims nereikia, jei komanda jau turi apdorotus failus.
+Klasifikavimo skriptams reikia išvalytų straipsnių ir padalijimų. Komandos nariai gali šiuos failus atkurti pagal paleidimo instrukcijas.
 
 ### Naudojami įvesties failai
 
@@ -63,27 +63,29 @@ Split failus su straipsniais sulygiuokite pagal `ID`. Kiekvienam splitui atskira
 
 ### 4. Klasifikavimas pagal žodyną
 
-1. Naudokite `content_clean` ir kiekvieno eksperimento train duomenimis sudarytą žodyną. Esamas `data/processed/political_dictionary.csv` tinka `media` splitui. Kad `random` testo informacija nepatektų žodyno atrankoje į mokymą, jį sudarykite atskirai:
+Sudarykite atskirą žodyną iš kiekvieno padalijimo mokymo dalies ir paleiskite klasifikavimą.
 
-   ```powershell
-   python scripts\build_dictionary.py --splits data\processed\splits_clean_random.csv --max-final 50 --output-dir data\processed\lexicon_random
-   ```
+```bash
+python scripts/build_dictionary.py --max-final 50
+python scripts/build_dictionary.py --splits data/processed/splits_clean_random.csv --max-final 50 --output-dir data/processed/lexicon_random
+python -m scripts.evaluate_classifiers lexicon
+```
 
-   Taip gausite `data/processed/lexicon_random/political_dictionary.csv`; šiam žingsniui naudojami ir `data/lexicon_candidates.csv`, ir `articles_clean.csv`. Frazes bei tekstą apdorokite tuo pačiu Snowball kamieninimu, kuris naudojamas žodyno sudarymo skripte.
-2. Kiekviename straipsnyje suskaičiuokite aptiktas left ir right frazių atitiktis: `left_count` ir `right_count`. Apskaičiuokite `score = (right_count - left_count) / (right_count + left_count)`.
-3. Jei `score > 0`, priskirkite right; jei `score < 0`, priskirkite left. Jei `score = 0`, priskirkite to split `train` dalies dažnesnę klasę. Atskirai suskaičiuokite lygių left/right atitikčių ir atvejų be nė vienos frazės skaičius.
-4. Abu splitus vertinkite tik jų `test` dalyse. Kiekvienam splitui pateikite `classification_report` ir confusion matrix:
-   - visiems testavimo straipsniams, įskaitant priskirtus pagal dažnesnę train klasę;
-   - tik testavimo straipsniams, kuriuose rasta bent viena žodyno frazė.
-5. Apskaičiuokite ir pateikite procentą testavimo straipsnių, kuriuose nerasta nė vienos frazės. Ataskaitas siūloma saugoti `reports/lexicon_*.txt` ir `reports/lexicon_*.csv`.
+Tekstas ir frazės kamieninami su Snowball. Balas yra `(right_count - left_count) / (right_count + left_count)`. Teigiamas balas reiškia `right`, neigiamas – `left`. Lygiųjų ir nerastų frazių atvejais priskiriama dažnesnė mokymo klasė.
+
+`reports/lexicon_report.txt` turi klasifikavimo metrikas ir klaidų matricas visiems testavimo straipsniams ir straipsniams, kuriuose aptikta bent viena frazė. `reports/lexicon_summary.csv` taip pat pateikia lygiųjų skaičių ir dalį straipsnių be frazių.
 
 ### 5. ML klasifikatoriai
 
-1. Iš `articles_clean.csv` naudokite `content_clean`, `ID` ir `bias`. Mažosiomis raidėmis paverskite ir lemuokite tekstą, nekeisdami `articles_clean.csv`; išsaugokite atskirą rezultatą, pvz. `data/processed/articles_lemmatized.csv`, su `ID`, `bias` ir `content_lemma` stulpeliais.
-2. Kiekvieną split failą naudokite atskiram eksperimentui. Taikykite `TfidfVectorizer(ngram_range=(1, 2), min_df=5)` ir šiuos klasifikatorius `Pipeline` viduje: `LogisticRegression`, `MultinomialNB`, `LinearSVC`, `KNeighborsClassifier`.
-3. `GridSearchCV` vykdykite tik `train` duomenims (vidinė kryžminė validacija). Modelių ir parametrų pasirinkimui naudokite `valid`; `test` nelieskite iki galutinio vertinimo. Tai pakartokite random ir media splitams.
-4. Kiekvienam modeliui pateikite `classification_report` ir confusion matrix; suvestinėje palyginkite splitą, modelį, geriausius parametrus ir pagrindines metrikas (įskaitant macro-F1).
-5. 3 nariui išsaugokite geriausią logistinės regresijos pilną `Pipeline` ir jo TF-IDF vektorizatorių atskirai kiekvienam splitui, pvz. `models/logistic_regression_media.joblib`, `models/tfidf_vectorizer_media.joblib` ir atitinkamus failus su `_random` priesaga. Rezultatų suvestines siūloma saugoti `reports/`.
+```bash
+python -m spacy download en_core_web_sm
+python -m scripts.lemmatize_articles
+python -m scripts.evaluate_classifiers ml
+```
+
+Lemuotas tekstas išsaugomas `data/processed/articles_lemmatized.csv`. Abiem padalijimams mokomi `LogisticRegression`, `MultinomialNB`, `LinearSVC` ir `KNeighborsClassifier` su `TfidfVectorizer(ngram_range=(1, 2), min_df=5)`. Parametrai parenkami pagal macro-F1 per trijų dalių `GridSearchCV` mokymo aibėje. `media` kryžminės validacijos dalys grupuojamos pagal leidinį.
+
+Rezultatai saugomi `reports/ml_report.txt` ir `reports/ml_summary.csv`. Kiekvieno padalijimo logistinės regresijos `Pipeline` ir jo vektorizatorius išsaugomi `models/`, pvz. `logistic_regression_media.joblib` ir `tfidf_vectorizer_media.joblib`. Sugeneruotos 4–5 punktų išvestys lieka lokaliai.
 
 ### 6. Svarbiausi žodžiai ir klaidų analizė
 
@@ -94,7 +96,7 @@ Split failus su straipsniais sulygiuokite pagal `ID`. Kiekvienam splitui atskira
 
 ### 7. Politinė ašis
 
-1. Atskirai įdiekite spaCy vidutinį anglų modelį: `python -m pip install spacy`, tada `python -m spacy download en_core_web_md`. Jis nurodytas šiai užduočiai, bet dar nėra `requirements.txt`.
+1. Įdiekite spaCy vidutinį anglų modelį su `python -m spacy download en_core_web_md`.
 2. Kiekvienam splitui pirmą ašį sudarykite iš to splitui naudoto žodyno left/right `phrase` eilučių; antrą – iš 6 užduoties to paties split modelio left/right žodžių `reports/top_words.csv`. Kiekvieną frazę paverskite vektoriumi, apskaičiuokite atitinkamos pusės frazių vektorių vidurkį ir ašį `right_mean - left_mean`.
 3. Straipsniams naudokite `content_clean`. Iš teksto ir frazių vektorių skaičiavimo išmeskite spaCy stop žodžius, skyrybą ir tarpus; tuščią vektorių turinčius tekstus pažymėkite atskirai. Apskaičiuokite kiekvieno straipsnio vektoriaus kosinusinį panašumą su ašimi.
 4. Slenkstį pasirinkite tik `train` dalyje (pradinis slenkstis – `0`), tada įvertinkite `valid` ir galutinai `test` dalyje, atskirai random ir media splitams. Pateikite histogramas left/right klasėms ir klasifikavimo metrikas.
@@ -106,7 +108,7 @@ Split failus su straipsniais sulygiuokite pagal `ID`. Kiekvienam splitui atskira
 - `media` split domenai, išvesti iš `source_url`/`url`, nesikerta: 19 102 train, 1 738 validation ir 1 001 test straipsnis; 4 898 dvejetainiai straipsniai oficialiam media split nepriskirti. `random` split nepriskiria 750 straipsnių (415 left, 335 right); random dalių domenai persidengia, kaip ir tikėtina šiam splitui.
 - Valymo metu aptikti 36 pasikartojantys paragrafai, pašalintos 4 502 jų kopijos iš 4 221 straipsnių. Pašalinti 4 dublikatai pagal tekstą ir 7 pagal URL; liko 26 728 straipsniai (12 999 left, 13 729 right). Šaltinio ir autoriaus vardai šalinami tik atitinkamo straipsnio tekste; globaliai šalinami tik rankiniu būdu surašyti leidinių aliasai. Išvalyti įterpti naujienlaiškių, antraščių, vaizdo ir programėlės CTA elementai.
 - Kandidatų CSV turi 172 left ir 187 right frazes, be dublikatų po Snowball kamieninimo. Tik `media` train dalyje skaičiuojant, taikant dažnį ≥10 ir santykį ≥1.5, sudarytas galutinis žodynas po 50 frazių kiekvienai pusei. Mažiausias atrinktų frazių dažnis – 10 dokumentų, mažiausias santykis – 1.56. NLTK Snowball stemmeris naudojamas kamieninimui (ne lematizavimui).
-- Patikra: `python -m unittest discover -s tests -v` — 13 testų praėjo. ML klasifikatoriai ir vektorinė politinė ašis šiame etape neįgyvendinami.
+- Duomenų paruošimo testai paleidžiami per `python -m unittest discover -s tests -v`.
 
 ## Pastabos
 

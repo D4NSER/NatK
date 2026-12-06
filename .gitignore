@@ -1,5 +1,11 @@
 data/raw/
 data/processed/
+/models/logistic_regression_*.joblib
+/models/tfidf_vectorizer_*.joblib
+/reports/lexicon_report.txt
+/reports/lexicon_summary.csv
+/reports/ml_report.txt
+/reports/ml_summary.csv
 __pycache__/
 .venv/
 .env
