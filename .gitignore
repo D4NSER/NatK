@@ -6,6 +6,9 @@ data/processed/
 /reports/lexicon_summary.csv
 /reports/ml_report.txt
 /reports/ml_summary.csv
+/reports/
+/models/
+paskaitos/
 __pycache__/
 .venv/
 .env

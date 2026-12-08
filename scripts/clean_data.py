@@ -14,7 +14,56 @@ EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.IGNORECAS
 HANDLE_RE = re.compile(r"@[A-Z0-9_]+", re.IGNORECASE)
 PIC_TWITTER_RE = re.compile(r"\bpic\.twitter\b\S*", re.IGNORECASE)
 AD_LABEL_RE = re.compile(r"\bADVERTISEMENT\b", re.IGNORECASE)
-SECTION_LABEL_RE = re.compile(r"(?im)^\s*(?:ANALYSIS|OPINION)\s*:\s*")
+SECTION_LABEL_RE = re.compile(
+    r"(?im)^\s*(?:ANALYSIS|OPINION)(?:\s*/\s*(?:ANALYSIS|OPINION))?\s*:\s*"
+)
+# Politico: "Story Continued Below" tarp pastraipų ir "( Also on POLITICO: antraštė)" / "( PHOTOS: ...)".
+STORY_CONTINUED_RE = re.compile(r"\bStory\s+Continued\s+Below\b", re.IGNORECASE)
+INLINE_RELATED_RE = re.compile(
+    r"\(\s*(?:Also\s+on\b[^:()\n]{0,40}|PHOTOS?|VIDEOS?)\s*:[^()\n]*\)", re.IGNORECASE
+)
+# Nuotraukų kreditai: "(Photo by X/Getty Images)", "Photograph: X/Getty Images",
+# "X/AFP via Getty Images", "(AP Photo/X)", "| AP Photo", "(Photo credit should read ...)".
+PHOTO_CREDIT_PAREN_RE = re.compile(
+    r"\(\s*(?:[A-Z]{2,}\s+)?(?:Photo(?:graph)?s?|Image)(?:\s+credit\s+should\s+read|\s+by\b|\s*:|\s*/)"
+    r"[^()\n]{0,160}\)",
+    re.IGNORECASE,
+)
+# Iki 8 vardų / agentūrų žodžių prieš "Getty Images", atskirtų tarpais, "/" ar brūkšniais.
+# Possessive kvantoriai (*+) neleidžia skaidyti žodžių, kitaip regex labai lėtas.
+GETTY_CREDIT_RE = re.compile(
+    r"(?:\b(?:Photo(?:graph)?|Image|Photo\s+illustration)(?:\s+by\b|\s*:)\s*)?"
+    r"(?:\b[A-Z][\w.'’-]*+[ \t]*+(?:[/—–][ \t]*+)?){0,8}"
+    r"(?:\bvia[ \t]+)?Getty[ \t]+Images\b\.?"
+)
+AGENCY_PHOTO_CREDIT_RE = re.compile(r"(?:\|\s*)?\b(?:AP|AFP|Reuters)\s+Photo\b(?:\s*/\s*[A-Z][\w.'’-]*(?:[ \t]+[A-Z][\w.'’-]*){0,3})?")
+# "Click here to read the ruling." (trumpas sakinys), "CLICK HERE FOR THE FOX NEWS APP" (eilutė didž. raidėmis)
+# arba tik pats "Click Here Now", kai po jo eina tikras turinys.
+CLICK_HERE_RE = re.compile(
+    r"\b(?i:click\s+here)\b(?:[^.!?\n]{0,80}[.!?]|[ \t]+[A-Z0-9'’&:,-]+(?:[ \t]+[A-Z0-9'’&:,-]+)*(?=\s*\n|\s*$)|(?i:[ \t]+now)?)"
+)
+AD_POLICY_RE = re.compile(r"\bAd\s+(?:Policy|Up\s+Next\s+Close)\b")
+# Susijusių straipsnių žymės: "READ MORE:", "SEE ALSO:" (Washington Times), "<antraštė> Read more" (Guardian).
+READ_MORE_LABEL_RE = re.compile(r"\b(?:READ\s+MORE|Read\s+more|READ|Read|SEE\s+ALSO|See\s+also)\s*:|\bRead\s+more\b")
+NYT_CONTINUE_RE = re.compile(r"\bContinue\s+reading\s+the\s+main\s+story\b", re.IGNORECASE)
+# Washington Post reklamos vietos "AD" (atskiros eilutės) ir Fox News "More On This...".
+AD_PLACEHOLDER_RE = re.compile(r"(?m)^[ \t]*AD[ \t]*$|\bAD[ \t]+AD\b")
+MORE_ON_THIS_RE = re.compile(r"\bMore\s+On\s+This\s*(?:\.\.\.|…)")
+# Guardian: "This article is more than 1 year old", "This article was amended on ... ."
+ARTICLE_NOTICE_RE = re.compile(
+    r"\bThis\s+article\s+is\s+more\s+than\s+\d+\s+(?:years?|months?)\s+old\b"
+    r"|\bThis\s+article\s+was\s+(?:amended|updated|corrected)\b[^.\n]*\.?"
+)
+# NYT / Slate nuotraukų vietos žymė "Photo" prieš sakinį, "Photo illustration by", "Photo: Vardas/Agentūra".
+PHOTO_MARKER_RE = re.compile(
+    r"\bPhoto\s+illustration\s+by\b|\bPhoto:[ \t]*(?:[A-Z0-9][\w.'’-]*+[ \t]*+(?:[/—–][ \t]*+)?){0,5}"
+    r"|\bPhoto\b(?=\s+[A-Z“\"])"
+)
+EMPTY_PARENS_RE = re.compile(r"\(\s*[,.;:|/-]*\s*\)")
+# Leidinių stiliaus žymės, kurios rodo leidinį, o ne turinį:
+# kreipiniai (Washington Times, NYT, WSJ rašo "Mr. Trump") ir "US" vs "U.S.".
+HONORIFIC_RE = re.compile(r"\b(?:Mr|Mrs|Ms|Messrs)\b\.?(?=\s+[A-Z])")
+US_ABBREVIATION_RE = re.compile(r"(?<![A-Za-z.])US(?![A-Za-z])")
 CAPTION_LINE_RE = re.compile(
     r"(?im)^\s*(?:photo|image|caption|photo credit|image credit)\s*:\s*[^\n]*"
 )
@@ -141,7 +190,8 @@ def normalized_url(value: object) -> str:
     return urlunsplit((parsed.scheme.casefold(), netloc, path, "", ""))
 
 
-def compile_phrases(values: list[str]) -> list[re.Pattern]:
+def compile_phrases(values: list[str], trusted: list[str] | None = None) -> list[re.Pattern]:
+    """trusted - rankiniu būdu patikrinti pavadinimai (pvz. "Vox"), kuriems trumpų žodžių filtras netaikomas."""
     normalized_values = {normalize_space(value) for value in values if normalize_space(value)}
     normalized_values = {
         value
@@ -152,6 +202,7 @@ def compile_phrases(values: list[str]) -> list[re.Pattern]:
             and not value.isupper()
         )
     }
+    normalized_values |= {normalize_space(value) for value in trusted or [] if normalize_space(value)}
     alternatives = "|".join(
         re.escape(value) for value in sorted(normalized_values, key=len, reverse=True)
     )
@@ -184,11 +235,26 @@ def clean_with_patterns(
     text = CLICK_FOR_MORE_RE.sub(" ", text)
     text = COPYRIGHT_FOOTER_RE.sub(" ", text)
     text = BYLINE_ATTRIBUTION_RE.sub(" ", text)
+    text = STORY_CONTINUED_RE.sub(" ", text)
+    text = INLINE_RELATED_RE.sub(" ", text)
+    text = PHOTO_CREDIT_PAREN_RE.sub(" ", text)
+    text = GETTY_CREDIT_RE.sub(" ", text)
+    text = AGENCY_PHOTO_CREDIT_RE.sub(" ", text)
+    text = CLICK_HERE_RE.sub(" ", text)
+    text = AD_POLICY_RE.sub(" ", text)
+    text = READ_MORE_LABEL_RE.sub(" ", text)
+    text = NYT_CONTINUE_RE.sub(" ", text)
+    text = AD_PLACEHOLDER_RE.sub(" ", text)
+    text = MORE_ON_THIS_RE.sub(" ", text)
+    text = ARTICLE_NOTICE_RE.sub(" ", text)
+    text = HONORIFIC_RE.sub("", text)
+    text = US_ABBREVIATION_RE.sub("U.S.", text)
     text = PIC_TWITTER_RE.sub(" ", text)
     text = URL_RE.sub(" ", text)
     text = EMAIL_RE.sub(" ", text)
     text = HANDLE_RE.sub(" ", text)
     text = CAPTION_LINE_RE.sub(" ", text)
+    text = PHOTO_MARKER_RE.sub(" ", text)
     text = AD_LABEL_RE.sub(" ", text)
     text = SECTION_LABEL_RE.sub(" ", text)
     text = remove_patterns(text, source_patterns)
@@ -215,6 +281,7 @@ def clean_with_patterns(
     text = STORY_HIGHLIGHTS_RE.sub(" ", text)
     text = CLICK_FOR_MORE_RE.sub(" ", text)
     text = re.sub(r"(?<!\w)[,.;:!?]+(?=\s|$)", " ", text)
+    text = EMPTY_PARENS_RE.sub(" ", text)
     return normalize_space(text)
 
 
@@ -236,7 +303,7 @@ def source_names(source: object) -> list[str]:
 
 
 def compile_source_patterns(source: object, aliases: list[str]) -> list[re.Pattern]:
-    return compile_phrases(aliases + source_names(source))
+    return compile_phrases(source_names(source), trusted=aliases)
 
 
 def read_aliases(path: Path | None) -> list[str]:

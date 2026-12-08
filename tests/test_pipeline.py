@@ -94,6 +94,55 @@ class CleaningTests(unittest.TestCase):
         cleaned = clean_text(text, [], [])
         self.assertEqual(cleaned, "The article body ends.")
 
+    def test_removes_publisher_templates_found_by_top_words(self):
+        cases = {
+            "ANALYSIS/OPINION:\n\nHillary can't win.": "Hillary can't win.",
+            "The vote failed.\n\nStory Continued Below\n\nThe bill returns.": "The vote failed. The bill returns.",
+            "Support grew.\n\n( Also on POLITICO: Senate GOP stymies bill)\n\nAt the end.": "Support grew. At the end.",
+            "Crowds gathered. ( PHOTOS: What they're saying) It ended.": "Crowds gathered. It ended.",
+            "The border, June 20. (Photo by Win McNamee/Getty Images)\n\nNielsen is out.": "The border, June 20. Nielsen is out.",
+            "Children arrive. Photograph: Joe Raedle/Getty Images Without an end.": "Children arrive. Without an end.",
+            "He spoke. Mandel Ngan/AFP via Getty Images Earlier Thursday.": "He spoke. Earlier Thursday.",
+            "Abortion ban. (Photo credit should read SIMON MAINA/AFP via Getty Images) More.": "Abortion ban. More.",
+            "He spoke at a rally. | AP Photo Surveys show support.": "He spoke at a rally. Surveys show support.",
+            "Fauci tweeted.\nCLICK HERE FOR COMPLETE CORONAVIRUS COVERAGE\nDr. Fauci said.": "Fauci tweeted. Dr. Fauci said.",
+            "Fox reported.\nCLICK HERE FOR THE FOX NEWS APP\nThe sheriff said.": "Fox reported. The sheriff said.",
+            "Results came in. Click here for results from those key races. More soon.": "Results came in. More soon.",
+            "Bush spoke. Click Here Now The country can't afford to have former Secretary of State Hillary Clinton "
+            "in the White House either, said Bush.": "Bush spoke. The country can't afford to have former Secretary of State "
+            "Hillary Clinton in the White House either, said Bush.",
+            "They stood. Ad Policy She said yes.": "They stood. She said yes.",
+            "Violence grew. READ MORE: The Roots of Violence": "Violence grew. The Roots of Violence",
+            "Cruz said. SEE ALSO: Ted Cruz crackdown blocked": "Cruz said. Ted Cruz crackdown blocked",
+            "Trump tax plan: what's in the bill? Read more Independent analyses differ.": "Trump tax plan: what's in the bill? Independent analyses differ.",
+            "It had not been followed. Continue reading the main story And he spoke.": "It had not been followed. And he spoke.",
+            "Photo Jeb Bush said he was opposed.": "Jeb Bush said he was opposed.",
+            "Photo released by Egypt's ministry.": "Photo released by Egypt's ministry.",
+            "He waved. Photo illustration by In a release, officials spoke.": "He waved. In a release, officials spoke.",
+            "Puerto Rico Ad Up Next Close Cops searched.": "Puerto Rico Cops searched.",
+            "Campaign ad makers worked all night.": "Campaign ad makers worked all night.",
+            "Materials were used.\n\nAD\n\nAD\n\nThe problem is not new.": "Materials were used. The problem is not new.",
+            "It is instructive. AD AD First, nothing is true.": "It is instructive. First, nothing is true.",
+            "Holder said.\n\nMore On This...\n\nHolder mentioned gays.": "Holder said. Holder mentioned gays.",
+            "The veto. This article is more than 5 months old The bill.": "The veto. The bill.",
+            "A point. This article was amended on 16 August 2017 to remove an error. Next.": "A point. Next.",
+            "A video from an immigration-focused ad\n\nOver two weeks.": "A video from an immigration-focused ad Over two weeks.",
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual(clean_text(text, [], []), expected)
+
+    def test_normalizes_publisher_style_markers(self):
+        self.assertEqual(
+            clean_text("Mr. Trump met Mrs. Clinton and Ms Pelosi in the US.", [], []),
+            "Trump met Clinton and Pelosi in the U.S.",
+        )
+        self.assertEqual(clean_text("Tell us what US officials said.", [], []), "Tell us what U.S. officials said.")
+
+    def test_short_manual_alias_is_removed(self):
+        patterns = compile_source_patterns("Matthew Yglesias", ["Vox"])
+        self.assertEqual(remove_patterns("Schultz told Vox in an interview.", patterns).split(), ["Schultz", "told", "in", "an", "interview."])
+
     def test_source_name_variants_do_not_include_generic_suffix(self):
         self.assertEqual(source_names("New York Times - News"), ["New York Times - News", "New York Times"])
 
