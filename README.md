@@ -4,11 +4,11 @@
 
 Pagal straipsnio tekstą nustatyti, ar jis pažymėtas kaip kairės (`left`), ar dešinės (`right`) krypties. Išvalius duomenis ir atmetus `center` klasę, liko 26 728 straipsniai. Duomenų šaltinis – [„Article Bias Prediction“](https://github.com/ramybaly/Article-Bias-Prediction).
 
-## Uždaviniai
+## Uždaviniai ir indėlis
 
-1. Išvalyti straipsnių tekstus, pašalinti dublikatus ir kiekvienam padalijimui atrinkti po 50 frazių kiekvienai pusei.
-2. Palyginti klasifikavimą pagal žodyną su keturiais mašininio mokymosi modeliais, naudojant TF-IDF žodžių ir jų porų svorius.
-3. Peržiūrėti svarbiausius logistinės regresijos žodžius bei klaidas. Palyginti dvi politines ašis, sudarytas iš žodyno frazių ir iš svarbiausių modelio žodžių.
+1. Marija - Išvalyti straipsnių tekstus, pašalinti dublikatus ir kiekvienam padalijimui atrinkti po 50 frazių kiekvienai pusei.
+2. Mantas - Palyginti klasifikavimą pagal žodyną su keturiais mašininio mokymosi modeliais, naudojant TF-IDF žodžių ir jų porų svorius.
+3. Dominykas - Peržiūrėti svarbiausius logistinės regresijos žodžius bei klaidas. Palyginti dvi politines ašis, sudarytas iš žodyno frazių ir iš svarbiausių modelio žodžių.
 
 ## Rezultatai
 
